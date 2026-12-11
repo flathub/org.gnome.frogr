@@ -9,6 +9,8 @@ finish-args:
   - --socket=fallback-x11
   # Wayland access
   - --socket=wayland
+  # GPU acceleration for GTK 4 rendering
+  - --device=dri
   # Needs to talk to the network
   - --share=network
   # Access your pictures and videos
@@ -23,9 +25,8 @@ modules:
     buildsystem: meson
     config-opts:
       - -Dbuildtype=release
+      - -Dgtk=gtk4
     sources:
       - type: git
         url: https://gitlab.gnome.org/GNOME/frogr.git
-        commit: 76fea0eba0ca73beb435867826600cd736680cfc
-      - type: patch
-        path: fix_appdata.patch
+        commit: 5ac6df657e602ce0b6320b485a38599f95347053
